@@ -3,7 +3,8 @@ package br.com.curso.tarefas.dominio;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-public class Tarefa {
+// public abstract class Tarefa implements Priorizavel {
+public abstract class Tarefa {
 
     private String codigo;
     private String titulo;
@@ -16,34 +17,34 @@ public class Tarefa {
     private BigDecimal custoEstimado;
     private Responsavel responsavel;
 
-    public void cadastrar(
-        String codigo,
-        String titulo,
-        String descricao,
-        int estimativaHoras,
-        LocalDate dataLimite,
-        BigDecimal custoEstimado,
-        Responsavel responsavel) {
+    protected void cadastrarTarefa(
+            String codigo,
+            String titulo,
+            String descricao,
+            int estimativaHoras,
+            LocalDate dataLimite,
+            BigDecimal custoEstimado,
+            Responsavel responsavel) {
 
-    this.codigo = codigo;
-    this.titulo = titulo;
-    this.descricao = descricao;
-    this.estimativaHoras = estimativaHoras;
-    this.dataLimite = dataLimite;
-    this.custoEstimado = custoEstimado;
-    this.responsavel = responsavel;
-    this.horasRealizadas = 0;
-    this.emAndamento = false;
-    this.concluida = false;
-}
+        this.codigo = codigo;
+        this.titulo = titulo;
+        this.descricao = descricao;
+        this.estimativaHoras = estimativaHoras;
+        this.dataLimite = dataLimite;
+        this.custoEstimado = custoEstimado;
+        this.responsavel = responsavel;
+        this.horasRealizadas = 0;
+        this.emAndamento = false;
+        this.concluida = false;
+    }
 
     public String obterCodigo() {
-    return codigo;
-}
+        return codigo;
+    }
 
     public String obterTitulo() {
-    return titulo;
-}
+        return titulo;
+    }
 
     public String obterDescricao() {
         return descricao;
@@ -54,75 +55,88 @@ public class Tarefa {
     }
 
     public int obterEstimativaHoras() {
-    return estimativaHoras;
-}
+        return estimativaHoras;
+    }
 
     public int obterHorasRealizadas() {
-    return horasRealizadas;
-}
+        return horasRealizadas;
+    }
 
     public boolean estaEmAndamento() {
-    return emAndamento;
-}
+        return emAndamento;
+    }
 
     public boolean estaConcluida() {
-    return concluida;
-}
+        return concluida;
+    }
 
     public String obterNomeResponsavel() {
-    return responsavel.obterNome();
-}
+        return responsavel.obterNome();
+    }
 
     public boolean iniciar() {
-    if (concluida || emAndamento || !responsavel.estaAtivo()) {
-        return false;
-    }
+        if (concluida || emAndamento || !responsavel.estaAtivo()) {
+            return false;
+        }
 
-    emAndamento = true;
-    return true;
-}
+        emAndamento = true;
+        return true;
+    }
 
     public boolean registrarHoraTrabalhada() {
-    if (!emAndamento || concluida) {
-        return false;
+        if (!emAndamento || concluida) {
+            return false;
+        }
+
+        horasRealizadas++;
+
+        if (horasRealizadas >= estimativaHoras) {
+            concluida = true;
+            emAndamento = false;
+        }
+
+        return true;
     }
-
-    horasRealizadas++;
-
-    if (horasRealizadas >= estimativaHoras) {
-        concluida = true;
-        emAndamento = false;
-    }
-
-    return true;
-}
 
     public boolean concluir() {
-    if (!emAndamento || concluida) {
-        return false;
-    }
+        if (!emAndamento || concluida) {
+            return false;
+        }
 
-    concluida = true;
-    emAndamento = false;
-    return true;
-}
+        concluida = true;
+        emAndamento = false;
+        return true;
+    }
 
     public boolean possuiCodigo(String codigoInformado) {
-    return codigo.equals(codigoInformado);
-}
+        return codigo.equals(codigoInformado);
+    }
 
     public boolean possuiCustoAcimaDe(BigDecimal limite) {
-    return custoEstimado.compareTo(limite) > 0;
-}
+        return custoEstimado.compareTo(limite) > 0;
+    }
 
     public String obterSituacao() {
-    if (concluida) {
-        return "CONCLUÍDA";
-    } else if (emAndamento) {
-        return "EM ANDAMENTO";
-    } else {
-        return "PENDENTE";
+        if (concluida) {
+            return "CONCLUÍDA";
+        } else if (emAndamento) {
+            return "EM ANDAMENTO";
+        } else {
+            return "PENDENTE";
+        }
     }
-}
+
+    public boolean possuiResponsavel(String matricula) {
+        return responsavel.obterMatricula().equals(matricula);
+    }
+
+    public abstract int calcularPrioridade();
+
+    public abstract String obterTipo();
     
+    public boolean estaPendente() {
+    return !emAndamento && !concluida;
+}
+// @Override
+// public abstract int calcularPrioridade();
 }
