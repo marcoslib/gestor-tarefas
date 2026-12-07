@@ -130,7 +130,7 @@ tarefaValidarAplicacao.cadastrarTarefaUrgente(
       tentativa++;
     } while (!tarefaIniciada && tentativa <= 3);
 
-    boolean concluiu = tarefaValidarAplicacao.concluir();
+ //   boolean concluiu = tarefaValidarAplicacao.concluir();
 
   //  if (concluiu) {
   //    System.out.println("Validação concluída.");
@@ -170,6 +170,11 @@ tarefaValidarAplicacao.cadastrarTarefaUrgente(
  //   }
 
     System.out.println();
+
+            System.out.println(
+                "Tarefas pendentes: " + gestor.contarPendentes()
+        );
+
         gestor.iniciarTarefasPendentes();
         gestor.exibirResumo();
 
