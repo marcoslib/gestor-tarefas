@@ -108,7 +108,7 @@ public abstract class Tarefa {
             return false;
         }
 
-        concluida = true;
+        concluida = false;
         emAndamento = false;
         return true;
     }

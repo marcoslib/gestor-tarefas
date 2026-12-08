@@ -88,10 +88,16 @@ tarefaValidarAplicacao.cadastrarTarefaUrgente(
  //   System.out.println("- " + tarefaValidarAplicacao.obterTitulo());
  //   System.out.println(
  //       "Quantidade de tarefas: " + gestor.obterQuantidadeTarefas());
+ 
+ System.out.println(
+                "Tarefas pendentes: " + gestor.contarPendentes()
+        );
 
     responsavel.ativar();
 
-    boolean iniciou = tarefaRevisarRequisitos.iniciar();
+//    boolean iniciou = tarefaRevisarRequisitos.iniciar();
+
+   
 
  //   if (iniciou) {
  //     System.out.println("Tarefa iniciada.");
@@ -110,7 +116,7 @@ tarefaValidarAplicacao.cadastrarTarefaUrgente(
   //    System.out.println(tarefaRevisarRequisitos.obterSituacao());
     }
 
-    tarefaImplementarTela.iniciar();
+  //  tarefaImplementarTela.iniciar();
 
     while (!tarefaImplementarTela.estaConcluida()) {
       tarefaImplementarTela.registrarHoraTrabalhada();
@@ -125,11 +131,11 @@ tarefaValidarAplicacao.cadastrarTarefaUrgente(
     int tentativa = 1;
     boolean tarefaIniciada;
 
-    do {
-      tarefaIniciada = tarefaValidarAplicacao.iniciar();
+ //   do {
+  //    tarefaIniciada = tarefaValidarAplicacao.iniciar();
   //    System.out.println("Tentativa de início: " + tentativa);
-      tentativa++;
-    } while (!tarefaIniciada && tentativa <= 3);
+  //    tentativa++;
+ //   } while (!tarefaIniciada && tentativa <= 3);
 
  //   boolean concluiu = tarefaValidarAplicacao.concluir();
 
