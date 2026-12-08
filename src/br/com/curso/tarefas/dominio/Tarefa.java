@@ -70,6 +70,11 @@ public abstract class Tarefa {
         return concluida;
     }
 
+    public boolean estaPendente() {
+        return !emAndamento && !concluida;
+}
+    
+
     public String obterNomeResponsavel() {
         return responsavel.obterNome();
     }
@@ -134,9 +139,7 @@ public abstract class Tarefa {
 
     public abstract String obterTipo();
     
-    public boolean estaPendente() {
-    return !emAndamento && !concluida;
-}
+    
 // @Override
 // public abstract int calcularPrioridade();
 }
