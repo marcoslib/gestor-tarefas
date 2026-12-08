@@ -54,7 +54,12 @@ tarefaValidarAplicacao.cadastrarTarefaUrgente(
     gestor.adicionarTarefa(tarefaRevisarRequisitos);
     gestor.adicionarTarefa(tarefaImplementarTela);
     gestor.adicionarTarefa(tarefaValidarAplicacao);
- //   gestor.iniciarTarefasPendentes();
+
+          System.out.println(
+                "Tarefas pendentes: " + gestor.contarPendentes()
+        );
+
+    gestor.iniciarTarefasPendentes();
 
     System.out.println("=== GESTOR DE TAREFAS ===");
         System.out.println(
@@ -171,11 +176,9 @@ tarefaValidarAplicacao.cadastrarTarefaUrgente(
 
     System.out.println();
 
-            System.out.println(
-                "Tarefas pendentes: " + gestor.contarPendentes()
-        );
+      
 
-        gestor.iniciarTarefasPendentes();
+  //      gestor.iniciarTarefasPendentes();
         gestor.exibirResumo();
 
  //   System.out.println();
