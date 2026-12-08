@@ -52,23 +52,25 @@ public class GestorTarefas {
             }
         }
     }
-        public int contarPendentes() {
-        int quantidade = 0;
-
-        for (Tarefa tarefa : tarefas) {
-            if (tarefa.estaPendente()) {
-                quantidade++;
-            }
-        }
-
-        return quantidade;
-    }
+     
 
         public int contarConcluidas() {
         int quantidade = 0;
 
         for (Tarefa tarefa : tarefas) {
             if (tarefa.estaConcluida()) {
+                quantidade++;
+            }
+        }
+
+        return quantidade;
+    }
+    
+       public int contarPendentes() {
+        int quantidade = 0;
+
+        for (Tarefa tarefa : tarefas) {
+            if (tarefa.estaPendente()) {
                 quantidade++;
             }
         }
